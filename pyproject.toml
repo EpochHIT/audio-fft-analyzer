@@ -1,0 +1,14 @@
+[project]
+name = "audio-fft-analyzer"
+version = "0.1.0"
+description = "基于自定义FFT算法的实时音频频谱分析仪"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.4.5",
+    "pydub>=0.25.1",
+    "pyqtgraph>=0.14.0",
+    "scipy>=1.17.1",
+    "sounddevice>=0.5.5",
+    "soundfile>=0.13.1",
+]

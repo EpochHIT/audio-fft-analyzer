@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>频谱实验台 · UI 优化展示</title>
+<style>
+:root{--bg:#0c1012;--panel:#151b1e;--line:#2a3539;--text:#edf4f2;--muted:#91a09d;--cyan:#40e0d0;--yellow:#ffd166;--red:#ff6b6b;--green:#7ee787}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.65}
+main{width:min(1180px,calc(100% - 32px));margin:auto}.top{min-height:72vh;display:grid;align-content:center;padding:72px 0 42px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:.12em}.top h1{font-size:clamp(44px,8vw,92px);line-height:1.02;margin:14px 0 20px;letter-spacing:0}.top h1 span{color:var(--cyan)}
+.lead{max-width:760px;color:var(--muted);font-size:clamp(17px,2vw,23px)}.facts{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.fact{border:1px solid var(--line);background:var(--panel);padding:10px 14px;border-radius:6px}.fact b{color:var(--yellow)}
+section{padding:64px 0;border-bottom:1px solid var(--line)}h2{font-size:32px;margin:0 0 12px}.intro{color:var(--muted);max-width:760px;margin-bottom:28px}
+.shot{display:block;width:100%;border:1px solid var(--line);border-radius:6px;background:#080c0e}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:22px}.card small{color:var(--muted);font-weight:800}.card h3{margin:8px 0;font-size:20px}.card p{margin:0;color:var(--muted)}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.step{border-top:3px solid var(--cyan);background:var(--panel);padding:20px;border-radius:4px}.step b{color:var(--cyan);font-size:12px}.step h3{margin:7px 0 4px}.step p{color:var(--muted);margin:0;font-size:14px}
+.metric-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.metric{border:1px solid var(--line);padding:17px;background:var(--panel);border-radius:5px}.metric small{color:var(--muted)}.metric strong{display:block;font-size:22px;margin-top:4px}
+.metric:nth-child(1) strong{color:var(--red)}.metric:nth-child(2) strong{color:var(--cyan)}.metric:nth-child(3) strong{color:var(--yellow)}.metric:nth-child(4) strong{color:var(--green)}.metric:nth-child(5) strong{color:#ffb454}
+.audio{display:grid;grid-template-columns:1fr 2fr;gap:20px;align-items:center}.timeline{display:flex;height:76px;border:1px solid var(--line);border-radius:5px;overflow:hidden}.timeline span{display:grid;place-items:center;text-align:center;font-size:12px;color:#07100f;font-weight:800;padding:4px}
+.timeline span:nth-child(1){background:var(--cyan);flex:4}.timeline span:nth-child(2){background:#70eadf;flex:4}.timeline span:nth-child(3){background:var(--yellow);flex:5}.timeline span:nth-child(4){background:#f7b267;flex:5}.timeline span:nth-child(5){background:var(--red);flex:6}.timeline span:nth-child(6){background:#c3a6ff;flex:4}
+footer{padding:34px 0 60px;color:var(--muted);display:flex;justify-content:space-between;gap:20px}.kbd{font-family:Consolas,monospace;color:var(--text)}
+@media(max-width:850px){.grid,.audio{grid-template-columns:1fr}.flow{grid-template-columns:repeat(2,1fr)}.metric-grid{grid-template-columns:repeat(2,1fr)}.timeline{height:auto;flex-direction:column}.timeline span{min-height:44px}}
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div class="eyebrow">SIGNALS & SYSTEMS · UI REDESIGN</div>
+    <h1>把频谱工具<br>变成<span>实验台</span></h1>
+    <p class="lead">界面不再从“有哪些按钮”出发，而是引导用户提出问题、控制变量、观察证据，并把结论直接导出到实验报告。</p>
+    <div class="facts">
+      <div class="fact"><b>441.4 Hz</b> 钢琴样本主频</div>
+      <div class="fact"><b>5 项</b> 实时结论指标</div>
+      <div class="fact"><b>29.7 s</b> 综合实验长样本</div>
+      <div class="fact"><b>PNG + JSON</b> 实验记录</div>
+    </div>
+  </header>
+
+  <section>
+    <h2>新版频谱实验台</h2>
+    <p class="intro">左侧是实验决策路径，右侧是结论和证据。颜色只用于区分信号、频域、主频、稳定状态与瞬态事件。</p>
+    <img class="shot" src="docs/screenshots/experiment-lab-ui-windows.png" alt="新版频谱实验台界面">
+  </section>
+
+  <section>
+    <h2>一条符合实验思维的操作路径</h2>
+    <p class="intro">每次实验先明确问题，再选择输入、控制单一变量，最后从图形和指标中读取证据。</p>
+    <div class="flow">
+      <article class="step"><b>01</b><h3>定义任务</h3><p>主频、频谱泄漏、分辨率或节拍。</p></article>
+      <article class="step"><b>02</b><h3>选择信号</h3><p>麦克风、外部文件或可复现实验样本。</p></article>
+      <article class="step"><b>03</b><h3>设置变量</h3><p>窗函数、FFT 点数、刻度和降噪。</p></article>
+      <article class="step"><b>04</b><h3>读取证据</h3><p>时域、频域、瀑布图与量化指标。</p></article>
+    </div>
+  </section>
+
+  <section>
+    <h2>结论先于细节</h2>
+    <p class="intro">顶部指标卡帮助用户快速形成判断，图表则用于验证判断是否成立。</p>
+    <div class="metric-grid">
+      <div class="metric"><small>主频</small><strong>441.4 Hz</strong></div>
+      <div class="metric"><small>RMS 强度</small><strong>0.1093</strong></div>
+      <div class="metric"><small>谱质心</small><strong>955 Hz</strong></div>
+      <div class="metric"><small>优势频段</small><strong>中频</strong></div>
+      <div class="metric"><small>节拍状态</small><strong>检测到节拍</strong></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>30 秒综合实验样本</h2>
+    <div class="audio">
+      <p class="intro">不使用版权不明的网络歌曲，而是生成一段每个阶段都可解释、可复现的长音频，适合答辩现场连续演示。</p>
+      <div class="timeline">
+        <span>440 Hz<br>纯音</span><span>相邻<br>双音</span><span>线性<br>扫频</span><span>C 大调<br>和弦</span><span>低频<br>节拍</span><span>宽带<br>噪声</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>优化前后对照</h2>
+    <p class="intro">原界面功能完整，但主要依靠两行工具栏组织；新版把操作顺序和实验逻辑变成可见结构。</p>
+    <div class="grid">
+      <article class="card"><small>BEFORE</small><h3>功能平铺</h3><p>用户需要理解控件后自行组织实验步骤。</p></article>
+      <article class="card"><small>AFTER</small><h3>问题驱动</h3><p>界面明确给出任务、变量、证据和记录路径。</p></article>
+    </div>
+    <img class="shot" style="margin-top:16px" src="docs/screenshots/before-ui-windows.png" alt="优化前界面">
+  </section>
+
+  <footer>
+    <span>频谱实验台 · 信号与系统课程设计</span>
+    <span class="kbd">python main.py</span>
+  </footer>
+</main>
+</body>
+</html>

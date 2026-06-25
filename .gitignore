@@ -1,0 +1,25 @@
+_ref_TheAlgorithms/
+_ref_pyFFT/
+__pycache__/
+*.pyc
+.venv/
+exports/
+build/
+dist/
+docs/final_report_assets/
+docs/final_report_pages/
+docs/final_report_render/
+docs/targeted_report_check/
+FFT音频频谱分析仪-可执行版.zip
+FFT音频频谱分析仪-可执行版/
+*.before_targeted_edit.docx
+src.zip
+
+# Local coursework/report files may contain personal information.
+/*报告*.md
+/*报告*.docx
+/*报告*.pdf
+/讲稿.md
+/展示思路.md
+/大作业要求.md
+/presentation.html
